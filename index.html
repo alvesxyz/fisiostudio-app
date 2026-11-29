@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FisioStudio · App</title>
+  <meta name="description" content="App da FisioStudio para fazer os exercícios em casa, ver as consultas e falar com a clínica.">
+  <meta name="theme-color" content="#262626">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://hxzudtuhjqkzlbeqcwze.supabase.co https:; connect-src 'self' https://hxzudtuhjqkzlbeqcwze.supabase.co wss://hxzudtuhjqkzlbeqcwze.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FisioStudio">
+  <link rel="stylesheet" href="assets/app.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar para o conteúdo</a>
+  <header class="top" id="top" hidden>
+    <div class="wrap top__in">
+      <a class="brand" href="#/" aria-label="FisioStudio, início"><img src="assets/logo-mark.png" alt="" width="57" height="44"><span aria-hidden="true">FisioStudio</span></a>
+      <nav class="topnav" id="topnav" aria-label="Principal"></nav>
+    </div>
+  </header>
+  <div class="offline-bar" id="offline" role="status" hidden>Sem ligação à internet. Está a ver a última versão guardada; o que marcar fica guardado e é enviado quando a ligação voltar.</div>
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="loading">A carregar…</p>
+    <noscript><p>Esta app precisa de JavaScript para funcionar.</p></noscript>
+  </main>
+  <nav class="tabbar" id="tabbar" aria-label="Secções" hidden></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/vendor/supabase-2.45.4.js"></script>
+  <script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>

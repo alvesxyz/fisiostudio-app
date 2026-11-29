@@ -1,0 +1,14 @@
+{
+  "name": "fisiostudio-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test:a11y": "node tests/e2e-axe.mjs",
+    "test:rls": "python3 tests/rls_test.py"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "^1.50.0"
+  }
+}
