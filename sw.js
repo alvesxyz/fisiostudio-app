@@ -1,10 +1,10 @@
 // Service worker: guarda a app (shell) para funcionar offline e recebe notificações push.
 // Os dados pessoais não passam por aqui: a app guarda-os localmente por utilizador (IndexedDB).
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = `shell-${VERSION}`;
 const VIDEOS = 'videos-v1';
 const FILES = [
-  './', './index.html', './manifest.webmanifest', './assets/app.css?v=2', './js/main.js?v=2',
+  './', './index.html', './manifest.webmanifest', './assets/app.css?v=3', './js/main.js?v=3',
   './js/config.js', './js/api.js', './js/store.js', './js/ui.js', './js/patient.js', './js/physio.js', './js/auth.js',
   './js/vendor/supabase-2.45.4.js', './js/vendor/591.supabase.js', './assets/logo-mark.png',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png',

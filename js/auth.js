@@ -8,8 +8,8 @@ const APP_URL = location.href.split('#')[0];
 export function viewLogin() {
   render(`<div class="head"><h1>Entrar</h1><p>Use o email e a palavra-passe que recebeu da FisioStudio.</p></div>
   <form id="f-login" class="card" novalidate>
-    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="pw">Palavra-passe</label><input id="pw" name="pw" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+    <div class="field"><label for="pw">Palavra-passe</label><input id="pw" name="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
     <p class="notice notice--error" id="err" role="alert" hidden></p>
     <button class="btn btn--primary btn--block" type="submit">Entrar</button>
   </form>
@@ -29,13 +29,13 @@ export function viewLogin() {
   const f = document.getElementById('f-login'); const err = document.getElementById('err');
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); err.hidden = true;
-    const email = f.email.value.trim(), pw = f.pw.value;
+    const email = f.email.value.trim().toLowerCase(), pw = f.pw.value.trim(); // copiar e colar traz muitas vezes espaços
     f.email.removeAttribute('aria-invalid'); f.pw.removeAttribute('aria-invalid');
     if (!email || !pw) { err.textContent = 'Indique o email e a palavra-passe.'; err.hidden = false; (email ? f.pw : f.email).setAttribute('aria-invalid', 'true'); return; }
     const b = f.querySelector('button[type=submit]'); busy(b, true, 'A entrar…');
     const { error } = await sb.auth.signInWithPassword({ email, password: pw });
     busy(b, false);
-    if (error) { err.textContent = navigator.onLine ? 'Email ou palavra-passe incorretos.' : 'Sem ligação à internet. Tente quando tiver rede.'; err.hidden = false; f.pw.setAttribute('aria-invalid', 'true'); f.pw.focus(); return; }
+    if (error) { err.textContent = !navigator.onLine ? 'Sem ligação à internet. Tente quando tiver rede.' : error.status === 429 ? 'Demasiadas tentativas. Espere uns minutos e tente de novo.' : /confirm/i.test(error.message) ? 'Esta conta ainda não foi confirmada. Fale com a clínica.' : 'Email ou palavra-passe incorretos.'; err.hidden = false; f.pw.setAttribute('aria-invalid', 'true'); f.pw.focus(); return; }
     location.hash = '#/';
   });
   const fl = document.getElementById('f-link'); const st = document.getElementById('link-status');
